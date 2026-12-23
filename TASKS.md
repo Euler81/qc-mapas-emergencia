@@ -10,14 +10,14 @@
 - [ ] Confirmar licencias y términos de las fuentes de `DATA_SOURCES.md`.
 
 ## Fase 1: Configuración y base
-- [ ] Entorno (Python 3.12+), instalar `requirements.txt`, generar `requirements.lock`.
-- [ ] Estructura de carpetas, `pyproject.toml` (ruff y pytest), `.gitignore`, `.env.example`, `README.md`.
-- [ ] `src/config.py`: lectura de `.env` y carga de `config/rules.yaml`.
-- [ ] Modelos `pydantic`: `Finding`, `MapBundle`, configuración de reglas.
-- [ ] Carga de paquetes (`src/io/`): `.gpkg`, `.geojson`, `.shp`; detección de CRS; mapeo a roles (`config/layer_roles.yaml`); SHA-256 de entradas.
-- [ ] Utilidades de CRS: `estimate_utm_crs`, fallback, funciones métricas (buffers y áreas en metros) con test de caso conocido.
-- [ ] Generador de datos sintéticos (`src/sample_data/`) y `data/sample/` (mapa limpio, marcado `synthetic: true`).
-- [ ] CLI esqueleto (`src/cli.py`) y CI (`.github/workflows/ci.yml`: `ruff check .` y `pytest tests/`).
+- [x] Entorno (Python 3.12+), instalar `requirements.txt`, generar `requirements.lock`.
+- [x] Estructura de carpetas, `pyproject.toml` (ruff y pytest), `.gitignore`, `.env.example`, `README.md`.
+- [x] `src/config.py`: lectura de `.env` y carga de `config/rules.yaml`.
+- [x] Modelos `pydantic`: `Finding`, `MapBundle`, configuración de reglas.
+- [x] Carga de paquetes (`src/io/`): `.gpkg`, `.geojson`, `.shp`; detección de CRS; mapeo a roles (`config/layer_roles.yaml`); SHA-256 de entradas.
+- [x] Utilidades de CRS: `estimate_utm_crs`, fallback, funciones métricas (buffers y áreas en metros) con test de caso conocido.
+- [x] Generador de datos sintéticos (`src/sample_data/`) y `data/sample/` (mapa limpio, marcado `synthetic: true`).
+- [x] CLI esqueleto (`src/cli.py`) y CI (`.github/workflows/ci.yml`: `ruff check .` y `pytest tests/`).
 
 ## Fase 2: Controles deterministas
 - [ ] `GEO-001` a `GEO-009` (`src/checks/geometry.py`), con tests por regla y `hypothesis`.

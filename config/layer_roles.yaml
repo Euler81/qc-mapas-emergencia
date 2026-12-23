@@ -1,0 +1,8 @@
+# Alias de ejemplo [A CONFIRMAR]. Formato: nombre o fragmento de capa: rol
+perimetro_incendio: fire_perimeter
+zona_inundada: flood_extent
+areas_criticas: critical_areas
+vias: access_roads
+hidrografia: hydrography
+uso_suelo: land_use
+infraestructura: infrastructure
