@@ -7,7 +7,8 @@ from typing import Any
 import geopandas as gpd
 import yaml
 
-from src.config import load_layer_roles, load_rules
+from src.config import load_layer_roles
+from src.findings.model import MapBundle
 
 CANONICAL_ROLES = (
     "fire_perimeter",
@@ -75,7 +76,7 @@ def load_map_bundle(
     filepath: Path,
     layer_roles: dict[str, Any] | None = None,
     assume_crs: str | None = None,
-) -> dict[str, Any]:
+) -> MapBundle:
     """Cargar todas las capas de un paquete de mapa."""
     if layer_roles is None:
         layer_roles = load_layer_roles()
@@ -96,23 +97,11 @@ def load_map_bundle(
         layers[name] = gdf
         roles[name] = map_layer_to_role(name, layer_roles)
 
-    required = load_rules().get("required_roles", {})
-    found = set(roles.values())
-    any_of = required.get("any_of", [])
-    has_required = (not any_of or bool(found & set(any_of))) and set(
-        required.get("all_of", [])
-    ) <= found
-
-    hashes = {p.name: compute_hash(p) for p in _input_files(filepath)}
-
-    return {
-        "path": filepath,
-        "hash_sha256": hashes[filepath.name],
-        "hashes": hashes,
-        "layers": layers,
-        "crs_originales": crs_originales,
-        "roles": roles,
-        "metadata": {"source_file": str(filepath), "crs_original": crs_originales},
-        "has_required_roles": has_required,
-        "synthetic": _is_synthetic(filepath),
-    }
+    return MapBundle(
+        capas=layers,
+        roles=roles,
+        crs_original=crs_originales,
+        metadatos={"source_file": str(filepath)},
+        hashes={p.name: compute_hash(p) for p in _input_files(filepath)},
+        synthetic=_is_synthetic(filepath),
+    )

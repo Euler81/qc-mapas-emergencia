@@ -38,37 +38,37 @@ def test_load_gpkg_reads_every_layer(tmp_path):
     for name in names:
         _points().to_file(path, layer=name, driver="GPKG")
     bundle = load_map_bundle(path)
-    assert sorted(bundle["layers"]) == sorted(names)
-    assert all(bundle["roles"][name] == name for name in names)
-    assert bundle["has_required_roles"] is True
+    assert sorted(bundle.capas) == sorted(names)
+    assert all(bundle.roles[name] == name for name in names)
+    assert list(bundle.get_layers("access_roads")) == ["access_roads"]
 
 
-def test_load_missing_required_role(tmp_path):
+def test_load_absent_role(tmp_path):
     path = tmp_path / "map.gpkg"
     _points().to_file(path, layer="fire_perimeter", driver="GPKG")
-    assert load_map_bundle(path)["has_required_roles"] is False
+    assert not load_map_bundle(path).has_layer("access_roads")
 
 
 def test_load_sample_has_seven_layers():
     bundle = load_map_bundle(Path("data/sample/synthetic_map_clean.gpkg"))
-    assert len(bundle["layers"]) == 7
-    assert bundle["synthetic"] is True
+    assert len(bundle.capas) == 7
+    assert bundle.synthetic is True
 
 
 def test_load_geojson(tmp_path):
     path = tmp_path / "access_roads.geojson"
     _points().to_file(path, driver="GeoJSON")
     bundle = load_map_bundle(path)
-    assert bundle["crs_originales"] == {"access_roads": "EPSG:4326"}
+    assert bundle.crs_original == {"access_roads": "EPSG:4326"}
 
 
 def test_load_shapefile_hashes_sidecars(tmp_path):
     path = tmp_path / "infrastructure.shp"
     _points().to_file(path)
     bundle = load_map_bundle(path)
-    assert bundle["roles"] == {"infrastructure": "infrastructure"}
+    assert bundle.roles == {"infrastructure": "infrastructure"}
     assert {"infrastructure.shp", "infrastructure.dbf", "infrastructure.prj"} <= set(
-        bundle["hashes"]
+        bundle.hashes
     )
 
 
@@ -77,5 +77,5 @@ def test_load_file_without_crs(tmp_path):
     with pytest.warns(UserWarning):
         _points(None).to_file(path)
     bundle = load_map_bundle(path)
-    assert bundle["crs_originales"] == {"flood_extent": "unknown"}
-    assert bundle["layers"]["flood_extent"].crs is None
+    assert bundle.crs_original == {"flood_extent": "unknown"}
+    assert bundle.capas["flood_extent"].crs is None

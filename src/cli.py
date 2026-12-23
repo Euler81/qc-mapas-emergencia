@@ -3,7 +3,7 @@
 Comandos:
 - review <ruta> --out <dir>: revisar un mapa y generar informe
 - evaluate: ejecutar evaluación con inyección de errores
-- generate-sample [dir]: generar mapas sintéticos de muestra
+- generate-sample [--dir dir]: generar mapas sintéticos de muestra
 """
 
 from __future__ import annotations
@@ -31,10 +31,13 @@ def cmd_review(args: argparse.Namespace) -> int:
     bundle = load_map_bundle(input_path)
 
     print(f"Revisando: {input_path}")
-    print(f"Hash SHA-256: {bundle['hash_sha256']}")
-    print(f"Capas: {list(bundle['layers'].keys())}")
-    print(f"Roles: {bundle['roles']}")
-    print(f"CRS: {bundle['crs_originales']}")
+    if bundle.synthetic:
+        print("DATOS SINTÉTICOS: no representan un evento real")
+    for name, digest in bundle.hashes.items():
+        print(f"SHA-256 {name}: {digest}")
+    print(f"Capas: {list(bundle.capas)}")
+    print(f"Roles: {bundle.roles}")
+    print(f"CRS: {bundle.crs_original}")
     print(f"Salida: {out_dir}")
 
     # Aquí se integrarían los checks (Fase 2)
@@ -68,7 +71,7 @@ def main() -> None:
 
     # review
     p_review = subparsers.add_parser("review", help="Revisar un mapa")
-    p_review.add_argument("input", help="Ruta al archivo del mapa (.gpkg, .geojson, .shp)")
+    p_review.add_argument("input", help="Ruta al mapa (.gpkg, .geojson, .shp)")
     p_review.add_argument("--out", default="outputs", help="Directorio de salida")
     p_review.set_defaults(func=cmd_review)
 
