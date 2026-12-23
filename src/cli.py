@@ -27,7 +27,7 @@ def cmd_review(args: argparse.Namespace) -> int:
     out_dir = Path(args.out) if args.out else Path("outputs")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    rules = load_rules()
+    _ = load_rules()
     bundle = load_map_bundle(input_path)
 
     print(f"Revisando: {input_path}")

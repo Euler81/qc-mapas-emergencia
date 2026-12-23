@@ -65,7 +65,7 @@ class Finding(BaseModel):
     reviewer_note: str | None = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
-    def model_post_init(self, __context: Any) -> None:
+    def model_post_init(self, /, __context: Any) -> None:
         """Generar finding_id determinista si no se provee."""
         if not self.finding_id:
             parts = [

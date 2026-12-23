@@ -8,6 +8,8 @@ Provee:
 
 from __future__ import annotations
 
+from typing import Any
+
 import geopandas as gpd
 from shapely.geometry import Point
 
@@ -55,7 +57,7 @@ def get_projected_crs(gdf: gpd.GeoDataFrame) -> str:
         return "EPSG:6933"
     try:
         return estimate_utm_crs(gdf)
-    except Exception:
+    except Exception:  # noqa: BLE001 - fallback to EPSG:6933 on error
         return "EPSG:6933"
 
 
