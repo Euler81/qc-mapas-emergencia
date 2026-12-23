@@ -10,4 +10,124 @@ thresholds:
   road_check_buffer_km: 5
   ref_road_classes: [motorway, trunk, primary, secondary, tertiary]
   minor_warn_threshold: 10
-rules: {}  # el agente completa el catálogo de ARCHITECTURE.md §4
+rules:
+  GEO-001:
+    categoria: geometry
+    descripcion: "Geometría inválida (shapely.is_valid)"
+    severidad_default: "critical"
+    habilitada: true
+  GEO-002:
+    categoria: geometry
+    descripcion: "Autointersección / anillo mal formado"
+    severidad_default: "critical"
+    habilitada: true
+  GEO-003:
+    categoria: geometry
+    descripcion: "Geometría nula o vacía"
+    severidad_default: "major"
+    habilitada: true
+  GEO-004:
+    categoria: geometry
+    descripcion: "Sliver o polígono de área despreciable"
+    severidad_default: "minor"
+    habilitada: true
+  GEO-005:
+    categoria: geometry
+    descripcion: "Geometrías duplicadas o vértices consecutivos repetidos"
+    severidad_default: "minor"
+    habilitada: true
+  GEO-006:
+    categoria: geometry
+    descripcion: "Solapamiento indebido dentro de una capa"
+    severidad_default: "major"
+    habilitada: true
+  GEO-007:
+    categoria: geometry
+    descripcion: "Elementos fuera de la extensión esperada del producto"
+    severidad_default: "major"
+    habilitada: true
+  GEO-008:
+    categoria: geometry
+    descripcion: "Sospecha de coordenadas invertidas (lat/lon)"
+    severidad_default: "critical"
+    habilitada: true
+  GEO-009:
+    categoria: geometry
+    descripcion: "CRS ausente en el archivo, o incompatible con sus coordenadas"
+    severidad_default: "critical"
+    habilitada: true
+  ATT-001:
+    categoria: attribute
+    descripcion: "Campo obligatorio ausente en la capa"
+    severidad_default: "major"
+    habilitada: true
+  ATT-002:
+    categoria: attribute
+    descripcion: "Valor nulo en campo obligatorio"
+    severidad_default: "major"
+    habilitada: true
+  ATT-003:
+    categoria: attribute
+    descripcion: "Valor fuera del catálogo permitido"
+    severidad_default: "major"
+    habilitada: true
+  ATT-004:
+    categoria: attribute
+    descripcion: "Tipo de dato incorrecto"
+    severidad_default: "minor"
+    habilitada: true
+  ATT-005:
+    categoria: attribute
+    descripcion: "Identificador duplicado"
+    severidad_default: "major"
+    habilitada: true
+  ATT-006:
+    categoria: attribute
+    descripcion: "Fechas incoherentes"
+    severidad_default: "major"
+    habilitada: true
+  XLY-001:
+    categoria: cross_layer
+    descripcion: "Vía marcada transitable dentro de zona inundada"
+    severidad_default: "critical"
+    habilitada: true
+  XLY-002:
+    categoria: cross_layer
+    descripcion: "Infraestructura dentro de un perímetro de amenaza sin clasificar como riesgo"
+    severidad_default: "major"
+    habilitada: true
+  XLY-003:
+    categoria: cross_layer
+    descripcion: "Amenaza fuera de toda área de interés declarada"
+    severidad_default: "minor"
+    habilitada: true
+  COM-001:
+    categoria: completeness
+    descripcion: "Candidata a omisión de vía (referencia sin cobertura en el producto)"
+    severidad_default: "major"
+    habilitada: true
+  COM-002:
+    categoria: completeness
+    descripcion: "Capa requerida ausente o vacía"
+    severidad_default: "major"
+    habilitada: true
+  MET-001:
+    categoria: metadata
+    descripcion: "CRS declarado en metadatos ≠ CRS del archivo"
+    severidad_default: "major"
+    habilitada: true
+  MET-002:
+    categoria: metadata
+    descripcion: "Superficie declarada vs. calculada fuera de tolerancia"
+    severidad_default: "major"
+    habilitada: true
+  MET-003:
+    categoria: metadata
+    descripcion: "Fecha declarada incoherente con los datos"
+    severidad_default: "major"
+    habilitada: true
+  MET-004:
+    categoria: metadata
+    descripcion: "Discrepancia propuesta por LLM"
+    severidad_default: "info"
+    habilitada: false

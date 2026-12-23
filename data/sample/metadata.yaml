@@ -1,0 +1,13 @@
+capas:
+- fire_perimeter
+- flood_extent
+- critical_areas
+- access_roads
+- hydrography
+- land_use
+- infrastructure
+crs: EPSG:4326
+descripcion: Mapa generado sintéticamente con errores inyectados para pruebas
+fecha_creacion: '2026-12-23'
+nombre: Mapa sintético con errores
+synthetic: true

@@ -1,0 +1,1 @@
+# Package sample_data - Generador de mapas sintéticos
