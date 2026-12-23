@@ -1,0 +1,45 @@
+# Secretos
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Datos (solo data/sample/ se versiona)
+data/raw/
+data/reference/
+outputs/
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.tif
+*.tiff
+*.parquet
+*.nc
+!data/sample/**
+
+# Artefactos de modelos (opcionales, Fase 7)
+models/*.pt
+models/*.onnx
+models/*.joblib
+
+# Python / entorno
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Herramientas
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+
+# Sistema / editores
+.DS_Store
+.idea/
+.vscode/

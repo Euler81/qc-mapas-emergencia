@@ -1,0 +1,13 @@
+# Valores provisionales [A DEFINIR] con un experto. Todo cambio incrementa ruleset_version.
+ruleset_version: "0.1.0"
+required_roles:
+  any_of: [fire_perimeter, flood_extent]
+  all_of: [access_roads, infrastructure]
+thresholds:
+  geom_sliver_min_area_m2: 1
+  road_match_tol_m: 25
+  road_min_missing_m: 200
+  road_check_buffer_km: 5
+  ref_road_classes: [motorway, trunk, primary, secondary, tertiary]
+  minor_warn_threshold: 10
+rules: {}  # el agente completa el catálogo de ARCHITECTURE.md §4

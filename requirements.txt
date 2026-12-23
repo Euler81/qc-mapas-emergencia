@@ -1,0 +1,42 @@
+# Python 3.12+ requerido (numpy, scipy y otras dependencias vigentes lo exigen).
+# Rangos compatibles: pip resuelve la versión más nueva que soporte tu Python.
+# Reproducibilidad exacta: tras una instalación exitosa, ejecutar `pip freeze > requirements.lock`
+# y versionar ese archivo.
+
+# Núcleo
+numpy>=2.0,<3
+# pandas se limita a <3 hasta validar el stack geoespacial con pandas 3 (levantar el tope tras probar).
+pandas>=2.2,<3
+pydantic>=2.8,<3
+pyyaml>=6.0,<7
+python-dotenv>=1.0,<2
+
+# Geoespacial (vector)
+shapely>=2.0,<3
+geopandas>=1.0,<2
+pyogrio>=0.9
+pyproj>=3.6,<4
+
+# Referencia externa (OpenStreetMap vía Overpass)
+requests>=2.32,<3
+
+# Reportes
+jinja2>=3.1,<4
+
+# Interfaz
+streamlit>=1.38,<2
+folium>=0.17,<2
+streamlit-folium>=0.22
+
+# Calidad
+pytest>=8,<10
+pytest-cov>=5
+hypothesis>=6.100
+ruff>=0.6
+
+# --- Opcionales (descomentar al activar la fase correspondiente) ---
+# Fase 8 - visión computacional sobre imágenes satelitales:
+# rasterio>=1.4,<2
+# scikit-image>=0.24
+# opencv-python-headless>=4.9
+# Fase 6 - capa LLM: instalar el SDK del proveedor elegido [A DEFINIR]
