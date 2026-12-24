@@ -1,5 +1,5 @@
 # Valores provisionales [A DEFINIR] con un experto. Todo cambio incrementa ruleset_version.
-ruleset_version: "0.1.0"
+ruleset_version: "0.3.0"
 required_roles:
   any_of: [fire_perimeter, flood_extent]
   all_of: [access_roads, infrastructure]
@@ -15,11 +15,13 @@ rules:
     categoria: geometry
     descripcion: "Geometría inválida (shapely.is_valid)"
     severidad_default: "critical"
+    severidad_otras_capas: "major"
     habilitada: true
   GEO-002:
     categoria: geometry
     descripcion: "Autointersección / anillo mal formado"
     severidad_default: "critical"
+    severidad_otras_capas: "major"
     habilitada: true
   GEO-003:
     categoria: geometry
@@ -39,6 +41,7 @@ rules:
   GEO-006:
     categoria: geometry
     descripcion: "Solapamiento indebido dentro de una capa"
+    capas_sin_solape: [land_use]
     severidad_default: "major"
     habilitada: true
   GEO-007:

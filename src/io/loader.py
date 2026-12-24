@@ -54,13 +54,12 @@ def map_layer_to_role(layer_name: str, layer_roles: dict[str, Any]) -> str | Non
     return info.get("role", matches[0]) if isinstance(info, dict) else info
 
 
-def _is_synthetic(filepath: Path) -> bool:
-    """Leer la marca `synthetic` del metadata.yaml contiguo al archivo."""
+def _declared_metadata(filepath: Path) -> dict[str, Any]:
+    """Leer el metadata.yaml contiguo al archivo, si existe."""
     metadata_path = filepath.parent / "metadata.yaml"
     if not metadata_path.exists():
-        return False
-    data = yaml.safe_load(metadata_path.read_text(encoding="utf-8")) or {}
-    return data.get("synthetic") is True
+        return {}
+    return yaml.safe_load(metadata_path.read_text(encoding="utf-8")) or {}
 
 
 def _input_files(filepath: Path) -> list[Path]:
@@ -97,11 +96,13 @@ def load_map_bundle(
         layers[name] = gdf
         roles[name] = map_layer_to_role(name, layer_roles)
 
+    declared = _declared_metadata(filepath)
+
     return MapBundle(
         capas=layers,
         roles=roles,
         crs_original=crs_originales,
-        metadatos={"source_file": str(filepath)},
+        metadatos={**declared, "source_file": str(filepath)},
         hashes={p.name: compute_hash(p) for p in _input_files(filepath)},
-        synthetic=_is_synthetic(filepath),
+        synthetic=declared.get("synthetic") is True,
     )

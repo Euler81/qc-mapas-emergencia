@@ -1,0 +1,15 @@
+# Esquema de ejemplo [A CONFIRMAR] para el rol hydrography.
+# Los campos obligatorios, tipos y catálogos se leen solo de este YAML.
+rol: hydrography
+campos:
+  - nombre: id
+    tipo: integer
+    obligatorio: true
+    es_identificador: true
+  - nombre: nombre
+    tipo: string
+    obligatorio: true
+  - nombre: fecha
+    tipo: date
+    obligatorio: false
+catalogo_valores: {}

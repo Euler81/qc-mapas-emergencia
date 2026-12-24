@@ -1,0 +1,20 @@
+# Esquema de ejemplo [A CONFIRMAR] para el rol access_roads.
+# Los campos obligatorios, tipos y catálogos se leen solo de este YAML.
+rol: access_roads
+campos:
+  - nombre: id
+    tipo: integer
+    obligatorio: true
+    es_identificador: true
+  - nombre: nombre
+    tipo: string
+    obligatorio: true
+  - nombre: transit_status
+    tipo: string
+    obligatorio: true
+    catalogo: transito
+  - nombre: fecha
+    tipo: date
+    obligatorio: false
+catalogo_valores:
+  transito: [passable, restricted, blocked]

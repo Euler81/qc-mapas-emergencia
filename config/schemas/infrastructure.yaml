@@ -1,0 +1,20 @@
+# Esquema de ejemplo [A CONFIRMAR] para el rol infrastructure.
+# Los campos obligatorios, tipos y catálogos se leen solo de este YAML.
+rol: infrastructure
+campos:
+  - nombre: id
+    tipo: integer
+    obligatorio: true
+    es_identificador: true
+  - nombre: nombre
+    tipo: string
+    obligatorio: true
+  - nombre: risk_status
+    tipo: string
+    obligatorio: true
+    catalogo: riesgo
+  - nombre: fecha
+    tipo: date
+    obligatorio: false
+catalogo_valores:
+  riesgo: [at_risk, not_at_risk, unknown]
