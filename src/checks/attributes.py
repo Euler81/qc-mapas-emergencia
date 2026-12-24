@@ -12,6 +12,7 @@ from datetime import date, datetime
 from typing import Any
 
 import geopandas as gpd
+import numpy as np
 import pandas as pd
 import yaml
 from shapely.geometry.base import BaseGeometry
@@ -34,6 +35,19 @@ def _tipo_pandas_ok(dtype, tipo_yaml: str) -> bool:
     if tipo_yaml == "date":
         return pd.api.types.is_datetime64_any_dtype(dtype) or dtype == object
     return True
+
+
+def _values_ok(column: pd.Series, tipo_yaml: str) -> bool:
+    """Verificar el tipo de los valores no nulos (los nulos son de ATT-002)."""
+    values = column.dropna()
+    if values.empty:
+        return True
+    if tipo_yaml == "integer" and pd.api.types.is_float_dtype(column.dtype):
+        # pandas convierte a float una columna entera que tiene nulos
+        return bool((values % 1 == 0).all())
+    if tipo_yaml == "date":
+        return all(_parse_fecha(v) is not None for v in values)
+    return _tipo_pandas_ok(column.dtype, tipo_yaml)
 
 
 def _parse_fecha(valor: Any) -> date | None:
@@ -70,9 +84,9 @@ def _feature_id(gdf: gpd.GeoDataFrame, pos: int | None) -> str | None:
     if pos is None:
         return None
     for column in ("feature_id", "id"):
-        if column in gdf.columns:
+        if column in gdf.columns and pd.notna(gdf[column].iloc[pos]):
             return str(gdf[column].iloc[pos])
-    return str(pos)
+    return f"fila-{pos}"
 
 
 def _wgs84(gdf: gpd.GeoDataFrame, geom: BaseGeometry | None) -> BaseGeometry | None:
@@ -147,7 +161,7 @@ def check_null_value(bundle: MapBundle, config: Config) -> list[Finding]:
             col = campo["nombre"]
             if col not in gdf.columns:
                 continue
-            for pos in gdf.index[gdf[col].isna()]:
+            for pos in np.flatnonzero(gdf[col].isna()):
                 findings.append(
                     _finding(
                         config,
@@ -176,7 +190,7 @@ def check_catalog_value(bundle: MapBundle, config: Config) -> list[Finding]:
             if col not in gdf.columns:
                 continue
             permitidos = catalogo_valores.get(catalogo, [])
-            for pos, valor in gdf[col].items():
+            for pos, valor in enumerate(gdf[col]):
                 if pd.isna(valor):
                     continue
                 if str(valor) not in permitidos:
@@ -209,7 +223,7 @@ def check_wrong_type(bundle: MapBundle, config: Config) -> list[Finding]:
             tipo_esperado = campo.get("tipo")
             if not tipo_esperado or col not in gdf.columns:
                 continue
-            if not _tipo_pandas_ok(gdf[col].dtype, tipo_esperado):
+            if not _values_ok(gdf[col], tipo_esperado):
                 findings.append(
                     _finding(
                         config,
@@ -239,7 +253,8 @@ def check_duplicate_id(bundle: MapBundle, config: Config) -> list[Finding]:
             col = campo["nombre"]
             if col not in gdf.columns:
                 continue
-            for pos in gdf.index[gdf[col].duplicated(keep=False)]:
+            repeated = gdf[col].duplicated(keep=False) & gdf[col].notna()
+            for pos in np.flatnonzero(repeated):
                 findings.append(
                     _finding(
                         config,
@@ -273,7 +288,7 @@ def check_incoherent_date(bundle: MapBundle, config: Config) -> list[Finding]:
             col = campo["nombre"]
             if col not in gdf.columns:
                 continue
-            for pos, valor in gdf[col].items():
+            for pos, valor in enumerate(gdf[col]):
                 if pd.isna(valor):
                     continue
                 fecha_valor = _parse_fecha(valor)
@@ -307,6 +322,17 @@ CHECKS: dict[str, Callable[[MapBundle, Config], list[Finding]]] = {
 }
 
 
+def _date_check_unavailable(bundle: MapBundle) -> str | None:
+    """Motivo por el que ATT-006 no puede evaluarse, o None."""
+    if _parse_fecha(bundle.metadatos.get("fecha_creacion")) is None:
+        return "no hay fecha_creacion válida en metadatos"
+    for _, role, gdf in _layers(bundle):
+        for campo in _load_schema(role).get("campos", []):
+            if campo.get("tipo") == "date" and campo["nombre"] in gdf.columns:
+                return None
+    return "ninguna capa tiene un campo de fecha"
+
+
 def run_attribute_checks(
     bundle: MapBundle, config: Config
 ) -> tuple[list[Finding], dict[str, str]]:
@@ -320,9 +346,11 @@ def run_attribute_checks(
         if not config["rules"][rule_id]["habilitada"]:
             omitted[rule_id] = "deshabilitada"
             continue
-        if rule_id == "ATT-006" and bundle.metadatos.get("fecha_creacion") is None:
-            omitted[rule_id] = "no hay fecha_creacion en metadatos"
-            continue
+        if rule_id == "ATT-006":
+            reason = _date_check_unavailable(bundle)
+            if reason:
+                omitted[rule_id] = reason
+                continue
         findings.extend(check(bundle, config))
     findings.sort(key=lambda f: (f.severity, f.layer_role, f.rule_id, f.feature_id or ""))
     return findings, omitted

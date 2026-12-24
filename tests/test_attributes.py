@@ -107,3 +107,41 @@ def test_att_clean_sample_no_attribute_findings():
     bundle = load_map_bundle(Path("data/sample/synthetic_map_clean.gpkg"))
     findings, _ = run_attribute_checks(bundle, CONFIG)
     assert findings == []
+
+def _run(data, metadatos=None):
+    rows = len(next(iter(data.values())))
+    gdf = gpd.GeoDataFrame(data, geometry=[SQUARE] * rows, crs="EPSG:4326")
+    return run_attribute_checks(_bundle(gdf, metadatos=metadatos), CONFIG)
+
+
+def test_findings_of_different_fields_have_different_ids():
+    findings, _ = _run({"otro": [1]})
+    assert len(findings) == 2
+    assert len({f.finding_id for f in findings}) == 2
+
+
+def test_null_in_integer_column_is_not_a_type_error():
+    findings, _ = _run({"id": [1, None], "nombre": ["a", "b"]})
+    assert [f.rule_id for f in findings] == ["ATT-002"]
+
+
+def test_null_ids_are_not_duplicates():
+    findings, _ = _run({"id": [None, None, 3], "nombre": ["a", "b", "c"]})
+    assert {f.rule_id for f in findings} == {"ATT-002"}
+
+
+def test_date_rule_reports_when_it_cannot_run():
+    _, omitted = _run({"id": [1], "nombre": ["a"]}, {"fecha_creacion": "2026-12-23"})
+    assert "ATT-006" in omitted
+
+
+def test_unreadable_date_is_a_type_error():
+    findings, _ = _run(
+        {"id": [1], "nombre": ["a"], "fecha": ["ayer"]}, {"fecha_creacion": "2026-12-23"}
+    )
+    assert [f.rule_id for f in findings] == ["ATT-004"]
+
+
+def test_rows_without_id_get_different_findings():
+    findings, _ = _run({"id": [None, None, 3], "nombre": ["a", "b", "c"]})
+    assert len({f.finding_id for f in findings}) == 2

@@ -83,6 +83,7 @@ class Finding(BaseModel):
                 self.layer_role,
                 self.source_layer,
                 self.feature_id or "",
+                str(self.evidence.get("campo", "")),
                 "" if self.geometry is None else self.geometry.wkt,
             ]
             self.finding_id = str(uuid5(NAMESPACE_URL, "|".join(parts)))
