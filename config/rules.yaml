@@ -1,5 +1,5 @@
 # Valores provisionales [A DEFINIR] con un experto. Todo cambio incrementa ruleset_version.
-ruleset_version: "0.3.0"
+ruleset_version: "0.4.0"
 required_roles:
   any_of: [fire_perimeter, flood_extent]
   all_of: [access_roads, infrastructure]
@@ -90,11 +90,21 @@ rules:
     severidad_default: "major"
     habilitada: true
   XLY-001:
+    origen: access_roads
+    destino: [flood_extent]
+    campo: transit_status
+    condicion: incluye
+    valores: [passable]
     categoria: cross_layer
     descripcion: "Vía marcada transitable dentro de zona inundada"
     severidad_default: "critical"
     habilitada: true
   XLY-002:
+    origen: infrastructure
+    destino: [fire_perimeter, flood_extent]
+    campo: risk_status
+    condicion: excluye
+    valores: [at_risk]
     categoria: cross_layer
     descripcion: "Infraestructura dentro de un perímetro de amenaza sin clasificar como riesgo"
     severidad_default: "major"
@@ -120,6 +130,7 @@ rules:
     severidad_default: "major"
     habilitada: true
   MET-002:
+    tolerancia_pct: 5
     categoria: metadata
     descripcion: "Superficie declarada vs. calculada fuera de tolerancia"
     severidad_default: "major"

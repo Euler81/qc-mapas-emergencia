@@ -12,8 +12,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from src.checks.attributes import run_attribute_checks
-from src.checks.geometry import run_geometry_checks
+from src.checks.runner import run_all_checks
 from src.config import load_rules
 from src.io.loader import load_map_bundle
 from src.sample_data.generate import (
@@ -42,17 +41,13 @@ def cmd_review(args: argparse.Namespace) -> int:
     print(f"CRS: {bundle.crs_original}")
     print(f"Salida: {out_dir}")
 
-    findings_geo, omitted_geo = run_geometry_checks(bundle, config)
-    findings_att, omitted_att = run_attribute_checks(bundle, config)
-    findings = findings_geo + findings_att
-    omitted = {**omitted_geo, **omitted_att}
-    print(f"Hallazgos de geometría: {len(findings_geo)}")
-    print(f"Hallazgos de atributos: {len(findings_att)}")
+    findings, omitted = run_all_checks(bundle, config)
+    print(f"Hallazgos: {len(findings)}")
     for f in findings:
         print(f"  [{f.severity.value}] {f.rule_id} {f.source_layer}#{f.feature_id}: {f.message}")
     for rule, reason in omitted.items():
         print(f"Omitido {rule}: {reason}")
-    print("Solo se revisó geometría y atributos: esto no es un veredicto sobre el mapa.")
+    print("Sin veredicto todavía (Fase 3): la lista no certifica que el mapa sea correcto.")
     return 0
 
 

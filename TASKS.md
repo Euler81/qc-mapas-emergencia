@@ -20,11 +20,11 @@
 - [x] CLI esqueleto (`src/cli.py`) y CI (`.github/workflows/ci.yml`: `ruff check .` y `pytest tests/`).
 
 ## Fase 2: Controles deterministas
-- [ ] `GEO-001` a `GEO-009` (`src/checks/geometry.py`), con tests por regla y `hypothesis`.
-- [ ] Esquemas YAML de ejemplo por rol y controles `ATT-001` a `ATT-006` (`src/checks/attributes.py`).
-- [ ] Reglas YAML entre capas y controles `XLY-001` a `XLY-003` (`src/checks/cross_layer.py`).
-- [ ] `COM-002` (capas requeridas ausentes o vacías).
-- [ ] Controles deterministas de metadatos `MET-001` a `MET-003` (`src/checks/metadata.py`).
+- [x] `GEO-001` a `GEO-009` (`src/checks/geometry.py`), con tests por regla y `hypothesis`.
+- [x] Esquemas YAML de ejemplo por rol y controles `ATT-001` a `ATT-006` (`src/checks/attributes.py`).
+- [x] Reglas YAML entre capas y controles `XLY-001` a `XLY-003` (`src/checks/cross_layer.py`).
+- [x] `COM-002` (capas requeridas ausentes o vacías).
+- [x] Controles deterministas de metadatos `MET-001` a `MET-003` (`src/checks/metadata.py`).
 
 ## Fase 3: Consolidación, veredicto e informe
 - [ ] Consolidación: deduplicación, orden determinista, `finding_id` determinista.
