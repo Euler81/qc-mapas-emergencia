@@ -12,9 +12,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from src.checks.runner import run_all_checks
-from src.config import load_rules
-from src.io.loader import load_map_bundle
+from src.reporting.report import write_reports
+from src.review import review_map
 from src.sample_data.generate import (
     generate_clean_map,
     generate_map_with_errors,
@@ -23,31 +22,24 @@ from src.sample_data.generate import (
 
 
 def cmd_review(args: argparse.Namespace) -> int:
-    """Ejecutar revisión de un mapa."""
-    input_path = Path(args.input)
-    out_dir = Path(args.out) if args.out else Path("outputs")
-    out_dir.mkdir(parents=True, exist_ok=True)
+    """Revisar un mapa y escribir los informes."""
+    result = review_map(Path(args.input))
+    target = write_reports(result, Path(args.out))
 
-    config = load_rules()
-    bundle = load_map_bundle(input_path)
-
-    print(f"Revisando: {input_path}")
-    if bundle.synthetic:
+    if result["sintetico"]:
         print("DATOS SINTÉTICOS: no representan un evento real")
-    for name, digest in bundle.hashes.items():
-        print(f"SHA-256 {name}: {digest}")
-    print(f"Capas: {list(bundle.capas)}")
-    print(f"Roles: {bundle.roles}")
-    print(f"CRS: {bundle.crs_original}")
-    print(f"Salida: {out_dir}")
-
-    findings, omitted = run_all_checks(bundle, config)
-    print(f"Hallazgos: {len(findings)}")
-    for f in findings:
-        print(f"  [{f.severity.value}] {f.rule_id} {f.source_layer}#{f.feature_id}: {f.message}")
-    for rule, reason in omitted.items():
-        print(f"Omitido {rule}: {reason}")
-    print("Sin veredicto todavía (Fase 3): la lista no certifica que el mapa sea correcto.")
+    verdict = result["veredicto"]
+    print(f"Veredicto: {verdict['estado']}")
+    for reason in verdict["motivos"]:
+        print(f"  - {reason}")
+    print(f"Hallazgos: {len(result['hallazgos'])}")
+    for f in result["hallazgos"]:
+        element = f"#{f.feature_id}" if f.feature_id else ""
+        layer = f.source_layer or f.layer_role
+        print(f"  [{f.severity.value}] {f.rule_id} {layer}{element}: {f.message}")
+    for row in result["cobertura"]:
+        print(f"Cobertura {row['capa'] or row['rol']}: {row['estado']}")
+    print(f"Informes: {target}")
     return 0
 
 

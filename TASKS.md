@@ -27,12 +27,12 @@
 - [x] Controles deterministas de metadatos `MET-001` a `MET-003` (`src/checks/metadata.py`).
 
 ## Fase 3: Consolidación, veredicto e informe
-- [ ] Consolidación: deduplicación, orden determinista, `finding_id` determinista.
-- [ ] Cobertura por rol (`analizada` / `parcial` / `no_analizada`).
-- [ ] Veredicto (`src/verdict.py`) con la regla de `ARCHITECTURE.md` §5 y tabla de tests de precedencia.
-- [ ] Informe: HTML (jinja2), JSON, GeoJSON y CSV, con trazabilidad y sección de limitaciones.
-- [ ] Comando `python -m src.cli review` de punta a punta sobre `data/sample/`.
-- [ ] Test de no modificación de entradas y de determinismo.
+- [x] Consolidación: deduplicación, orden determinista, `finding_id` determinista.
+- [x] Cobertura por rol (`analizada` / `parcial` / `no_analizada`).
+- [x] Veredicto (`src/verdict.py`) con la regla de `ARCHITECTURE.md` §5 y tabla de tests de precedencia.
+- [x] Informe: HTML (jinja2), JSON, GeoJSON y CSV, con trazabilidad y sección de limitaciones.
+- [x] Comando `python -m src.cli review` de punta a punta sobre `data/sample/`.
+- [x] Test de no modificación de entradas y de determinismo.
 
 ## Fase 4: Omisiones
 - [ ] Cliente de referencia OSM (Overpass) con caché en `data/reference/` y registro de fecha.
