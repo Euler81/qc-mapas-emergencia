@@ -28,7 +28,7 @@
 ## 2. Modelo de entrada
 
 ### 2.1 MapBundle
-Objeto con: capas (`dict[rol, GeoDataFrame]`), CRS original por capa, metadatos declarados (dict), referencia opcional (vías OSM con fecha), hashes SHA-256 de los archivos de entrada y rutas de origen. **Inmutable**: los controles no modifican el bundle.
+Objeto con: capas por nombre y el rol de cada una, CRS original por capa, metadatos declarados (dict), referencia opcional (vías OSM con fecha), hashes SHA-256 de los archivos de entrada y rutas de origen. **Inmutable**: los controles no modifican el bundle.
 
 ### 2.2 Roles canónicos de capa
 Basados en las capas del flyer; ampliables en `config/layer_roles.yaml` (nombre de capa o patrón → rol).
