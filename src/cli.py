@@ -12,6 +12,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from src.evaluation.evaluate import evaluate
 from src.llm.client import configured_client
 from src.reference.osm import fetch_roads
 from src.reporting.report import write_reports
@@ -59,8 +60,18 @@ def cmd_fetch_roads(args: argparse.Namespace) -> int:
 
 
 def cmd_evaluate(args: argparse.Namespace) -> int:
-    """Ejecutar evaluación con inyección de errores."""
-    print("Evaluación (placeholder - implementar en Fase 5)")
+    """Evaluar con inyección de errores."""
+    metrics = evaluate()
+    print(metrics["advertencia"])
+    for group, m in metrics["por_grupo"].items():
+        print(
+            f"{group}: {m['detectados']}/{m['errores']} detectados, "
+            f"recall {m['recall']}, precisión {m['precision']}, F1 {m['f1']}"
+        )
+    missed = sorted({c["error"] for c in metrics["casos"] if not c["detectado"]})
+    print(f"No detectados: {', '.join(missed) or 'ninguno'}")
+    print(f"Hallazgos por mapa limpio: {metrics['hallazgos_por_mapa_limpio']}")
+    print(f"Tiempo: {metrics['segundos']} s. Detalle en outputs/eval/")
     return 0
 
 

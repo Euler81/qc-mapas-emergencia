@@ -40,10 +40,10 @@
 - [ ] Evaluarla con la inyección de omisiones y pasar su confianza a `calibrated` si corresponde.
 
 ## Fase 5: Evaluación
-- [ ] Inyector de errores (`src/evaluation/inject.py`) y `ground_truth.json`, con semilla fija.
-- [ ] Emparejamiento hallazgo ↔ error y métricas (precisión, recall, F1, FP por mapa) por regla y categoría.
-- [ ] Separar tipos de error de desarrollo y **retenidos**; reportarlos por separado.
-- [ ] `python -m src.cli evaluate` y `outputs/eval/metrics.json`.
+- [x] Inyector de errores (`src/evaluation/inject.py`) y `ground_truth.json`, con semilla fija.
+- [x] Emparejamiento hallazgo ↔ error y métricas (precisión, recall, F1, FP por mapa) por regla y categoría.
+- [x] Separar tipos de error de desarrollo y **retenidos**; reportarlos por separado.
+- [x] `python -m src.cli evaluate` y `outputs/eval/metrics.json`.
 - [ ] Revisión manual de falsos positivos en 2–3 mapas realistas (productos reales si hay acceso).
 - [ ] Ajustar umbrales y severidades con los resultados y documentar los cambios (`ruleset_version`).
 
