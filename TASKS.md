@@ -51,9 +51,9 @@
 - [ ] Capa LLM para metadatos (`MET-004`), desactivada por defecto, con verificación de cada afirmación contra cálculos.
 
 ## Fase 7: Interfaz y entregable
-- [ ] `app/main.py`: carga de paquete, mapa de hallazgos (folium), filtros por categoría/severidad/capa, detalle con evidencia.
-- [ ] Revisión humana: aceptar/descartar con nota, `review_state.json`, veredicto recalculado y reexportación.
-- [ ] Mostrar siempre cobertura, `ruleset_version`, fecha y limitaciones.
+- [x] `app/main.py`: carga de paquete, mapa de hallazgos (folium), filtros por categoría/severidad/capa, detalle con evidencia.
+- [x] Revisión humana: aceptar/descartar con nota, `review_state.json`, veredicto recalculado y reexportación.
+- [x] Mostrar siempre cobertura, `ruleset_version`, fecha y limitaciones.
 - [ ] Probar con 1–2 analistas reales (¿entienden el informe? ¿cuánto tiempo ahorran?) y ajustar.
 - [ ] Desplegar una demo pública con `data/sample/`.
 - [ ] Completar `README.md` y preparar el entregable de presentación según las bases `[A CONFIRMAR]`.

@@ -54,7 +54,8 @@ code{word-break:break-all}
 <td>{{ f.source_layer or f.layer_role }}{% if f.feature_id %} #{{ f.feature_id }}{% endif %}</td>
 <td>{{ f.message }}{% if f.confidence_basis == "uncalibrated" %}
  <em>(heurística sin calibrar)</em>{% endif %}</td>
-<td>{% for k, v in f.evidence.items() %}{{ k }}: {{ v }}<br>{% endfor %}</td></tr>
+<td>{% if f.review_status.value != "open" %}<strong>Revisión: {{ f.review_status.value }}.
+ {{ f.reviewer_note or "" }}</strong><br>{% endif %}{% for k, v in f.evidence.items() %}{{ k }}: {{ v }}<br>{% endfor %}</td></tr>
 {% endfor %}
 </table></div>
 

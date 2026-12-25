@@ -81,7 +81,7 @@ def generate_clean_map(output_dir: Path = Path("data/sample")) -> Path:
         (base_lon + 0.03, base_lat),
     ])
     gdf_roads = gpd.GeoDataFrame(
-        [{"id": 1, "nombre": "Ruta Principal 1", "transit_status": "passable", "sintetico": True}],
+        [{"id": 1, "nombre": "Ruta Principal 1", "transit_status": "blocked", "sintetico": True}],
         geometry=[road_line],
         crs=crs,
     )
