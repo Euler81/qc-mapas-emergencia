@@ -12,6 +12,7 @@ import streamlit as st
 from streamlit_folium import st_folium
 
 from src.io.loader import load_map_bundle
+from src.llm.client import configured_client
 from src.reporting.report import write_reports
 from src.review import review_map
 from src.review_state import apply_decisions
@@ -35,7 +36,7 @@ LAYER_COLORS = {
 }
 
 
-def analyze(path: Path):
+def analyze(path: Path, memo: str | None, client):
     """Revisión y geometrías para dibujar (solo las capas con CRS)."""
     bundle = load_map_bundle(path)
     layers = {}
@@ -43,7 +44,7 @@ def analyze(path: Path):
         if gdf.crs is not None:
             shapes = gdf.geometry.dropna()
             layers[name] = (bundle.roles.get(name), shapes[~shapes.is_empty].to_crs(4326))
-    return review_map(path), layers
+    return review_map(path, memo=memo, llm=client), layers
 
 
 def build_map(layers, findings):
@@ -94,7 +95,18 @@ st.title("Control de calidad de mapas de emergencia")
 
 choice = st.sidebar.selectbox("Mapa de muestra", list(SAMPLES))
 upload = st.sidebar.file_uploader("O subí un mapa", type=["gpkg", "geojson"])
-key = f"{upload.name}:{upload.size}:{upload.file_id}" if upload else choice
+map_key = f"{upload.name}:{upload.size}:{upload.file_id}" if upload else choice
+
+client = configured_client()
+memo = None
+if client:
+    memo_file = st.sidebar.file_uploader("Memoria técnica (IA)", type=["txt", "md"])
+    st.sidebar.caption(f"El texto de la memoria se envía a Google ({client.name}).")
+    if memo_file and st.sidebar.checkbox("Autorizo el envío y quiero revisarla"):
+        memo = memo_file.getvalue().decode("utf-8-sig", errors="replace")[:20000]
+else:
+    st.sidebar.caption("IA desactivada (ver .env).")
+key = f"{map_key}:{hash(memo)}"
 
 if st.session_state.get("key") != key:
     try:
@@ -102,9 +114,9 @@ if st.session_state.get("key") != key:
             with tempfile.TemporaryDirectory() as folder:
                 path = Path(folder) / Path(upload.name).name
                 path.write_bytes(upload.getvalue())
-                analysis = analyze(path)
+                analysis = analyze(path, memo, client)
         else:
-            analysis = analyze(SAMPLES[choice])
+            analysis = analyze(SAMPLES[choice], memo, client)
     except Exception as error:  # noqa: BLE001 - un archivo ajeno puede fallar de muchas formas
         st.error(f"No se pudo revisar el archivo: {error}")
         st.stop()

@@ -48,7 +48,7 @@
 - [ ] Ajustar umbrales y severidades con los resultados y documentar los cambios (`ruleset_version`).
 
 ## Fase 6: IA sobre metadatos (desactivada por defecto)
-- [ ] Capa LLM para metadatos (`MET-004`), desactivada por defecto, con verificación de cada afirmación contra cálculos.
+- [x] Capa LLM para metadatos (`MET-004`), desactivada por defecto, con verificación de cada afirmación contra cálculos.
 
 ## Fase 7: Interfaz y entregable
 - [x] `app/main.py`: carga de paquete, mapa de hallazgos (folium), filtros por categoría/severidad/capa, detalle con evidencia.

@@ -1,5 +1,5 @@
 # Valores provisionales [A DEFINIR] con un experto. Todo cambio incrementa ruleset_version.
-ruleset_version: "0.4.0"
+ruleset_version: "0.5.0"
 required_roles:
   any_of: [fire_perimeter, flood_extent]
   all_of: [access_roads, infrastructure]
@@ -144,4 +144,4 @@ rules:
     categoria: metadata
     descripcion: "Discrepancia propuesta por LLM"
     severidad_default: "info"
-    habilitada: false
+    habilitada: true

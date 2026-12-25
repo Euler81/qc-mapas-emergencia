@@ -12,6 +12,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from src.llm.client import configured_client
 from src.reporting.report import write_reports
 from src.review import review_map
 from src.sample_data.generate import (
@@ -23,7 +24,9 @@ from src.sample_data.generate import (
 
 def cmd_review(args: argparse.Namespace) -> int:
     """Revisar un mapa y escribir los informes."""
-    result = review_map(Path(args.input))
+    memo = Path(args.memo).read_text(encoding="utf-8-sig") if args.memo else None
+    client = configured_client() if memo else None
+    result = review_map(Path(args.input), memo=memo, llm=client)
     target = write_reports(result, Path(args.out))
 
     if result["sintetico"]:
@@ -39,6 +42,9 @@ def cmd_review(args: argparse.Namespace) -> int:
         print(f"  [{f.severity.value}] {f.rule_id} {layer}{element}: {f.message}")
     for row in result["cobertura"]:
         print(f"Cobertura {row['capa'] or row['rol']}: {row['estado']}")
+    for rule, reason in result["omitidos"].items():
+        if rule.startswith("MET-004"):
+            print(f"{rule}: {reason}")
     print(f"Informes: {target}")
     return 0
 
@@ -71,6 +77,7 @@ def main() -> None:
     p_review = subparsers.add_parser("review", help="Revisar un mapa")
     p_review.add_argument("input", help="Ruta al mapa (.gpkg, .geojson, .shp)")
     p_review.add_argument("--out", default="outputs", help="Directorio de salida")
+    p_review.add_argument("--memo", help="Memoria técnica (.txt o .md); se envía a la IA")
     p_review.set_defaults(func=cmd_review)
 
     # evaluate
