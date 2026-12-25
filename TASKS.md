@@ -35,8 +35,8 @@
 - [x] Test de no modificación de entradas y de determinismo.
 
 ## Fase 4: Omisiones
-- [ ] Cliente de referencia OSM (Overpass) con caché en `data/reference/` y registro de fecha.
-- [ ] `COM-001` según `ARCHITECTURE.md` §4.1, con tolerancias en metros.
+- [x] Cliente de referencia OSM (Overpass) con caché en `data/reference/` y registro de fecha.
+- [x] `COM-001` según `ARCHITECTURE.md` §4.1, con tolerancias en metros.
 - [ ] Evaluarla con la inyección de omisiones y pasar su confianza a `calibrated` si corresponde.
 
 ## Fase 5: Evaluación

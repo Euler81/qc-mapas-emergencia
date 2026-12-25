@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+
+import geopandas as gpd
 
 from src.checks.llm_metadata import run_llm_check
 from src.checks.runner import run_all_checks
 from src.config import load_rules
 from src.findings.consolidate import consolidate, coverage
-from src.io.loader import load_map_bundle
+from src.io.loader import compute_hash, load_map_bundle
 from src.llm.client import LLMClient
 from src.verdict import decide
 
@@ -23,10 +26,19 @@ def review_map(
     reviewed_at: str | None = None,
     memo: str | None = None,
     llm: LLMClient | None = None,
+    reference: Path | None = None,
 ) -> dict[str, Any]:
     """Revisar un mapa. No modifica los archivos de entrada."""
     config = config or load_rules()
     bundle = load_map_bundle(path)
+    # La referencia sintética de muestra solo se usa con mapas sintéticos.
+    sample = Path(path).parent / "reference_roads.gpkg"
+    if reference is None and bundle.synthetic and sample.exists():
+        reference = sample
+    hashes = dict(bundle.hashes)
+    if reference is not None:
+        bundle = replace(bundle, referencia=gpd.read_file(reference))
+        hashes[Path(reference).name] = compute_hash(Path(reference))
     findings, omitted = run_all_checks(bundle, config)
     llm_findings, llm_omitted = run_llm_check(bundle, config, memo, llm)
     findings = consolidate(findings + llm_findings)
@@ -46,7 +58,7 @@ def review_map(
         "hallazgos": findings,
         "omitidos": omitted,
         "trazabilidad": {
-            "sha256": bundle.hashes,
+            "sha256": hashes,
             "ruleset_version": config["ruleset_version"],
             "version_herramienta": TOOL_VERSION,
             "fecha_revision_utc": reviewed_at or datetime.now(UTC).isoformat(timespec="seconds"),

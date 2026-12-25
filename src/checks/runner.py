@@ -8,6 +8,7 @@ from src.checks.completeness import run_completeness_checks
 from src.checks.cross_layer import run_cross_layer_checks
 from src.checks.geometry import run_geometry_checks
 from src.checks.metadata import run_metadata_checks
+from src.checks.omissions import check_omitted_roads
 from src.findings.model import MapBundle
 
 SEVERITY_ORDER = ("critical", "major", "minor", "info")
@@ -21,6 +22,7 @@ def run_all_checks(bundle: MapBundle, config: Config) -> Result:
         run_attribute_checks,
         run_cross_layer_checks,
         run_completeness_checks,
+        check_omitted_roads,
         run_metadata_checks,
     ):
         found, skipped = run(bundle, config)

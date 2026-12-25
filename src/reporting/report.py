@@ -66,7 +66,8 @@ code{word-break:break-all}
 <ul>
 <li>Solo detecta lo que cubren las reglas ejecutadas; no compara el mapa con el terreno.</li>
 <li>Esquemas, umbrales y severidades son provisionales, sin validar por un experto.</li>
-<li>Todavía no se buscan vías omitidas contra una referencia.</li>
+<li>Las omisiones de vías dependen de la referencia usada, que puede estar incompleta
+o desactualizada. Vías © colaboradores de OpenStreetMap (ODbL).</li>
 </ul>
 
 <h2>Trazabilidad</h2>

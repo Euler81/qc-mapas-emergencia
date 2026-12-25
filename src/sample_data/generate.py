@@ -199,10 +199,7 @@ def generate_map_with_errors(output_dir: Path = Path("data/sample")) -> Path:
     gdf_crit.to_file(gpkg_path, layer="critical_areas", driver="GPKG")
 
     # access_roads con transit_status passable que intersecta inundación
-    road_line = LineString([
-        (base_lon - 0.03, base_lat),
-        (base_lon + 0.03, base_lat),
-    ])
+    road_line = LineString([(-58.53, -34.6), (-58.485, -34.6)])
     gdf_roads = gpd.GeoDataFrame(
         [{"id": 1, "nombre": "Ruta Principal 1", "transit_status": "passable", "sintetico": True}],
         geometry=[road_line],
@@ -271,13 +268,8 @@ def generate_reference_roads(output_dir: Path = Path("data/sample")) -> Path:
     _clean_gpkg(gpkg_path)
 
     crs = "EPSG:4326"
-    base_lon = -58.5
-    base_lat = -34.6
 
-    road_line = LineString([
-        (base_lon - 0.04, base_lat + 0.03),
-        (base_lon + 0.04, base_lat + 0.03),
-    ])
+    road_line = LineString([(-58.53, -34.6), (-58.47, -34.6)])
     gdf_ref = gpd.GeoDataFrame(
         [{"id": 100, "nombre": "Ruta Referencia 1", "clase": "primary", "sintetico": True}],
         geometry=[road_line],

@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from src.llm.client import configured_client
+from src.reference.osm import fetch_roads
 from src.reporting.report import write_reports
 from src.review import review_map
 from src.sample_data.generate import (
@@ -26,7 +27,8 @@ def cmd_review(args: argparse.Namespace) -> int:
     """Revisar un mapa y escribir los informes."""
     memo = Path(args.memo).read_text(encoding="utf-8-sig") if args.memo else None
     client = configured_client() if memo else None
-    result = review_map(Path(args.input), memo=memo, llm=client)
+    reference = Path(args.referencia) if args.referencia else None
+    result = review_map(Path(args.input), memo=memo, llm=client, reference=reference)
     target = write_reports(result, Path(args.out))
 
     if result["sintetico"]:
@@ -46,6 +48,13 @@ def cmd_review(args: argparse.Namespace) -> int:
         if rule.startswith("MET-004"):
             print(f"{rule}: {reason}")
     print(f"Informes: {target}")
+    return 0
+
+
+def cmd_fetch_roads(args: argparse.Namespace) -> int:
+    """Descargar la referencia de vías de OpenStreetMap para un mapa."""
+    target = fetch_roads(Path(args.input))
+    print(f"Referencia: {target} (© colaboradores de OpenStreetMap, ODbL)")
     return 0
 
 
@@ -78,7 +87,12 @@ def main() -> None:
     p_review.add_argument("input", help="Ruta al mapa (.gpkg, .geojson, .shp)")
     p_review.add_argument("--out", default="outputs", help="Directorio de salida")
     p_review.add_argument("--memo", help="Memoria técnica (.txt o .md); se envía a la IA")
+    p_review.add_argument("--referencia", help="Vías de referencia (.gpkg o .geojson)")
     p_review.set_defaults(func=cmd_review)
+
+    p_roads = subparsers.add_parser("fetch-roads", help="Descargar vías de OpenStreetMap")
+    p_roads.add_argument("input", help="Mapa que delimita la zona de búsqueda")
+    p_roads.set_defaults(func=cmd_fetch_roads)
 
     # evaluate
     p_eval = subparsers.add_parser("evaluate", help="Evaluar con inyección de errores")

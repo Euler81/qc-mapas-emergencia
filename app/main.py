@@ -65,6 +65,10 @@ def build_map(layers, findings):
         if f.location is None or f.review_status == "dismissed":
             continue
         color = SEVERITY_COLORS[f.severity.value]
+        if f.rule_id == "COM-001":
+            folium.PolyLine(
+                [(y, x) for x, y in f.geometry.coords], color=color, weight=5, dash_array="8"
+            ).add_to(fmap)
         folium.CircleMarker(
             [f.location.y, f.location.x], radius=9, color=color, fill=True, fill_opacity=0.9,
             tooltip=html.escape(f"{f.rule_id}: {f.message}"),

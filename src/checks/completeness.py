@@ -1,4 +1,4 @@
-"""COM-002: capa requerida ausente o vacía. COM-001 corresponde a la Fase 4."""
+"""COM-002: capa requerida ausente o vacía. COM-001 está en omissions.py."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from src.findings.model import MapBundle
 
 
 def run_completeness_checks(bundle: MapBundle, config: Config) -> Result:
-    omitted = {"COM-001": "pendiente (Fase 4)"}
+    omitted: dict[str, str] = {}
     if not enabled(config, "COM-002", omitted):
         return [], omitted
     required = config["required_roles"]
